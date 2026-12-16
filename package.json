@@ -1,0 +1,31 @@
+{
+  "name": "powerhouse-fitness",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "PowerHouse Fitness: website (React) + admin panel (Node.js) in one project",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "vite",
+    "dev:server": "node --watch server/app.js",
+    "build": "vite build",
+    "start": "node server/app.js",
+    "serve": "vite build && node server/app.js",
+    "reminders": "node server/reminders.js"
+  },
+  "dependencies": {
+    "aos": "^2.3.4",
+    "bootstrap": "^5.3.3",
+    "express": "^5.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.6",
+    "remixicon": "^4.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.0"
+  }
+}
