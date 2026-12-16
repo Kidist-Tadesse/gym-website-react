@@ -31,6 +31,7 @@ export default function Footer() {
                             <li><a href="#bmi">BMI Calculator</a></li>
                             <li><a href="#faq">FAQ</a></li>
                             <li><a href="#contact">Find Us</a></li>
+                            <li><a href="/admin" rel="nofollow"><i className="ri-lock-2-line" /> Staff Login</a></li>
                         </ul>
                     </div>
                 </div>
