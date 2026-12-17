@@ -53,7 +53,7 @@ export default function MemberForm() {
                         if (Number(member.monthly_fee) !== t) setFee(String(member.monthly_fee));
                     }
                 }
-            } catch (e) { notify(e.message, 'err'); nav('/'); }
+            } catch (e) { notify(e.message, 'err'); nav('/members'); }
         })();
         return () => { alive = false; };
     }, [id]);
@@ -83,7 +83,7 @@ export default function MemberForm() {
         };
         try {
             const r = await api(id ? `/members/${id}` : '/members', { method: id ? 'PUT' : 'POST', body });
-            if (id) { notify('Member updated.'); nav('/'); }
+            if (id) { notify('Member updated.'); nav('/members'); }
             else { notify('Member registered. Now record the first payment.'); nav(`/pay/${r.id}`); }
         } catch (err) {
             setErrors(err.errors);
@@ -97,7 +97,7 @@ export default function MemberForm() {
         if (!confirm('Delete this member and all their history? This cannot be undone.')) return;
         await api(`/members/${id}`, { method: 'DELETE' });
         notify('Member deleted.');
-        nav('/');
+        nav('/members');
     };
 
     return (
@@ -160,7 +160,7 @@ export default function MemberForm() {
                 <label>Notes<input value={f.notes} onChange={setField('notes')} maxLength={255} /></label>
                 <div className="form-actions">
                     <button className="btn primary" disabled={busy}><i className="ri-save-line" /> {id ? 'Save' : 'Register & record payment'}</button>
-                    <Link to="/" className="btn">Cancel</Link>
+                    <Link to="/members" className="btn">Cancel</Link>
                 </div>
             </form>
 

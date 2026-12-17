@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../api.js';
 import { useAdmin } from '../context.jsx';
-import { fmtDate, money, today } from '../utils.js';
+import { downloadCsv, fmtDate, money, today } from '../utils.js';
 
 /** Payments report: totals by payment method for a date range. */
 export default function Payments() {
@@ -36,6 +36,10 @@ export default function Payments() {
                 <button className="btn primary"><i className="ri-filter-3-line" /> Show</button>
                 <button type="button" className="btn" onClick={() => go(t, t)}>Today</button>
                 <button type="button" className="btn" onClick={() => go(t.slice(0, 8) + '01', t)}>This month</button>
+                <button type="button" className="btn" disabled={!data.rows.length} title="Download for Excel" onClick={() => downloadCsv(`payments-${data.from}-to-${data.to}.csv`, [
+                    ['Date', p => p.paid_on], ['Member', p => p.full_name], ['Phone', p => p.phone], ['Sports', p => p.plan],
+                    ['Months', p => p.months], ['Method', p => p.method], ['Reference', p => p.reference], ['Amount', p => p.amount],
+                ], data.rows)}><i className="ri-file-excel-2-line" /> Export</button>
             </form>
 
             <div className="stats">

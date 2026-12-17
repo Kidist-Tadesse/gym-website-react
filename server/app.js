@@ -17,6 +17,7 @@ import './src/db.js';
 import { sessionMiddleware, checkCsrf, runReminders } from './src/lib.js';
 import authRoutes from './src/routes/auth.js';
 import memberRoutes from './src/routes/members.js';
+import dashboardRoutes from './src/routes/dashboard.js';
 import paymentRoutes from './src/routes/payments.js';
 import settingsRoutes from './src/routes/settings.js';
 import smsRoutes from './src/routes/sms.js';
@@ -39,6 +40,7 @@ admin.use((req, res, next) => {
     next();
 });
 authRoutes(admin);
+dashboardRoutes(admin);
 memberRoutes(admin);
 paymentRoutes(admin);
 settingsRoutes(admin);

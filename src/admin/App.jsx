@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AdminProvider, useAdmin } from './context.jsx';
 import Layout from './Layout.jsx';
 import Login from './pages/Login.jsx';
+import Dashboard from './pages/Dashboard.jsx';
 import Members from './pages/Members.jsx';
 import MemberForm from './pages/MemberForm.jsx';
 import Pay from './pages/Pay.jsx';
@@ -18,7 +19,8 @@ export default function App() {
                 <Routes>
                     <Route path="login" element={<Login />} />
                     <Route element={<Protected />}>
-                        <Route index element={<Members />} />
+                        <Route index element={<Dashboard />} />
+                        <Route path="members" element={<Members />} />
                         <Route path="member" element={<MemberForm />} />
                         <Route path="member/:id" element={<MemberForm />} />
                         <Route path="pay/:id" element={<Pay />} />

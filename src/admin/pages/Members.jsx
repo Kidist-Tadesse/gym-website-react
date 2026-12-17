@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../api.js';
 import { useAdmin } from '../context.jsx';
-import { fmtDate, memberState, money } from '../utils.js';
+import { downloadCsv, fmtDate, memberState, money, today } from '../utils.js';
 
 const TABS = { all: 'All', soon: 'Due soon', overdue: 'Overdue', active: 'Paid up', cancelled: 'Cancelled' };
 
@@ -75,6 +75,10 @@ export default function Members() {
                         {sports.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
                     </select>
                 </form>
+                <button type="button" className="btn" title="Download this list for Excel" disabled={!members.length} onClick={() => downloadCsv(`members-${today()}.csv`, [
+                    ['Name', m => m.full_name], ['Phone', m => m.phone], ['Sports', m => m.plan], ['Monthly fee', m => m.monthly_fee],
+                    ['Start date', m => m.start_date], ['Due date', m => m.expiry_date], ['Status', m => memberState(m)[1]], ['Notes', m => m.notes],
+                ], members)}><i className="ri-file-excel-2-line" /> Export</button>
                 <Link to="/member" className="btn primary"><i className="ri-user-add-line" /> Register member</Link>
             </div>
 

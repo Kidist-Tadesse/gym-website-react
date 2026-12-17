@@ -26,7 +26,7 @@ export default function Pay() {
             setInfo(d);
             setMethod(d.methods[0]?.name || '');
             setAmount(calc(Number(d.member.monthly_fee), 1, d.discounts));
-        }).catch(e => { notify(e.message, 'err'); nav('/'); });
+        }).catch(e => { notify(e.message, 'err'); nav('/members'); });
     }, [id]);
 
     if (!info) return <p className="muted">Loading…</p>;
@@ -45,7 +45,7 @@ export default function Pay() {
                 body: { months: Number(months), amount: Number(amount), method, reference, paid_on: paidOn, send_receipt: receipt },
             });
             notify(r.message);
-            nav('/');
+            nav('/members');
         } catch (err) {
             setErrors(err.errors);
         } finally {
@@ -110,7 +110,7 @@ export default function Pay() {
             <p className="muted">Next payment will be due on {fmtDate(dues[months])}</p>
             <div className="form-actions">
                 <button className="btn green" disabled={busy}><i className="ri-check-line" /> Save payment</button>
-                <Link to="/" className="btn">Cancel</Link>
+                <Link to="/members" className="btn">Cancel</Link>
             </div>
         </form>
     );
